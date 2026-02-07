@@ -20,11 +20,11 @@ This sets the "Default" signature. By using the current Month/Day/Year for both 
 %%Weekday(#12/1/%%Year%%#,1,"$1/$2/$3")%%;%%Weekday(#1/1/%%Year+1%%#,1,"$1/$2/$3")%%;Christmas;([a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)
 ```
 
-This defines the "Christmas" period.
+This defines the Christmas recess period. Starting on December 1st, the signatures will be changed to the "Christmas" theme, which features a custom Christmas image and adds a message to the footer informing about the Christmas period, which runs from December 24th to January 1st.
 
 * **StartDate**: Approximately December 1st of the current year (``%%Year%%``).
 * **EndDate**: Approximately January 1st of the next year (``%%Year+1%%``).
-* **SignatureFolder**: ``Christmas``. This tells the script to look in the ``Signatures\Christmas`` folder for templates.
+* **SignatureFolder**: ``Christmas``. This tells the script to look in the [Signatures\Christmas](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures/Christmas) folder for templates.
 * **EmailRegex**: This is a standard email regex, ensuring the rule applies to valid email addresses, but you can adapt it to match specific email addresses or domains.
 
 Refer to [Date variables](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Variable-replacement/#date-variables) for more information.
