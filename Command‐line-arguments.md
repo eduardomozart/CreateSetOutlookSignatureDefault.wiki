@@ -1,0 +1,1 @@
+While complete prevention isn’t feasible, the script is designed to routinely override any user modifications, reapplying the standard signatures.
