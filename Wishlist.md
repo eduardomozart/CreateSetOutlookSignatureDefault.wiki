@@ -1,2 +1,6 @@
-Extract LDAP photo
-Extract group information
+- [ ] Photo: Extract LDAP photo to JPG file, similar to [syncLdapPhoto](https://github.com/glpi-project/glpi/blob/815e2a9690481ce89b03d06cd35a28c36f6d24b6/src/User.php#L1724-L1801) (GLPI)
+- [ ] Extract user group information to apply signatures based on it.
+- [ ] New Outlook support.
+- [ ] Roaming signatures support (Microsoft 365/Outlook.com).
+- [ ] ~Add support for embedded HTML signatures to Thunderbird.~
+- [ ] Images must be embedded in Base64 to convert to RTF; otherwise, the error message "Microsoft Office has identified a potential security issue" is displayed when converting the HTML file to RTF.
