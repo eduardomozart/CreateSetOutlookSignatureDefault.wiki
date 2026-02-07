@@ -2,7 +2,7 @@ The script uses ``%%`` delimiters to identify variables to replace.
 
 ## User attributes (AD)
 
-Standard Active Directory (AD) attributes are injected into the templates (similar to [Exchange Online flow rule tokens](https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/disclaimers-signatures-footers-or-headers):
+Standard Active Directory (AD) attributes are injected into the templates (similar to Exchange Online flow rule [tokens](https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/disclaimers-signatures-footers-or-headers)):
 
 * ``%%sAMAccountName%%``: The user's login name.
 * ``%%DisplayName%%``: The full name formatted as it appears in the [Global Address List (GAL)](https://en.wikipedia.org/wiki/Global_Address_List).
