@@ -3,4 +3,3 @@
 - [ ] New Outlook support.
 - [ ] Roaming signatures support (Microsoft 365/Outlook.com).
 - [ ] ~Add support for embedded HTML signatures to Thunderbird.~
-- [ ] Images must be embedded in Base64 to convert to RTF; otherwise, the error message "Microsoft Office has identified a potential security issue" is displayed when converting the HTML file to RTF.
