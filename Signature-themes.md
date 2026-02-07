@@ -1,0 +1,30 @@
+# Signature themes
+
+The [signature.csv](signatures.csv) file is a rule engine that defines when a specific signature theme should be active (e.g., a standard signature vs. a Christmas/Holiday signature).
+
+The format is: 
+
+```csv
+StartDate;EndDate;SignatureFolder;EmailRegex
+``
+
+**Row 1**:
+
+```csv
+%%Month%%/%%Day%%/%%Year%%;%%Month%%/%%Day%%/%%Year%%;Default;...
+```
+
+This sets the "Default" signature. By using the current Month/Day/Year for both start and end, it likely acts as a fallback that is always valid for "today" if no other specific range is met. This is a standard email regex, ensuring the rule applies to valid email addresses.
+
+**Row 2 (Christmas)**:
+
+```csv
+%%Weekday(#12/1/%%Year%%#,1,"$1/$2/$3")%%;%%Weekday(#1/1/%%Year+1%%#,1,"$1/$2/$3")%%;Christmas;...
+```
+
+This defines the "Christmas" period.
+
+* **StartDate**: Approximately December 1st of the current year.
+* **EndDate**: Approximately January 1st of the next year (%%Year+1%%).
+* **SignatureFolder**: ``Christmas```. This tells the system to look in the ``Signatures\Christmas`` folder for templates.
+* **EmailRegex**: This is a standard email regex, ensuring the rule applies to valid email addresses.
