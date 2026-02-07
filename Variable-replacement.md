@@ -30,3 +30,28 @@ Standard Active Directory (AD) attributes are injected into the templates (simil
 * ``%%Manager%%``: The name of the user's direct manager as defined in Active Directory.
 * ``%%Office%%``: Identification of the physical workplace (e.g., Room 302, Building B).
 * ``%%Company%%``: The name of the user's organization or company.
+
+## Date variables
+
+The system handles date calculations dynamically, so the templates don't need manual updating every year.
+
+### Year
+
+* ``%%Year%%``: Replaced by the current year (e.g., 2024).
+* ``%%Year+1%%``: Replaced by the next year (e.g., 2025).
+* ``%%Weekday%% ``
+
+### Weekday
+
+This is a complex placeholder used to calculate business days, likely to handle weekends around holidays. It is used to define the start/end dates of the signature dynamically. 
+
+Syntax: 
+
+```csv
+%%Weekday(ReferenceDate,Offset,FormatString)%%
+```
+
+In Templates [Christmas](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures/Christmas):
+
+* ``%%Weekday(#1/1/%%Year+1%%#,1,"0$2/0$1/$3")%%``: Used for the "recess until" date. It calculates the first relevant date after Jan 1st.
+* ``%%Weekday(#1/1/%%Year+1%%#,2,"0$2/0$1/$3")%%``: Used for the "resuming activities" date. The ``2`` signifies the return-to-work day (e.g., if Jan 1 is a Friday, return might be Monday Jan 4).
