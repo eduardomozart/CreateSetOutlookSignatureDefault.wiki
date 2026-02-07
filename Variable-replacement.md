@@ -59,7 +59,7 @@ How it works together:
 
 - The script runs.
 - It checks [signature.csv](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/signatures.csv). If ``%%Today%%`` is Dec 15th, it matches the "Christmas" row.
-- It goes to ``Signatures\Christmas``.
+- It goes to [Signatures\Christmas](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures/Christmas).
 - For user ``alice@contoso.com``, it loads [contoso.com.txt](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Christmas/contoso.com.txt) and [default.htm](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Christmas/default.htm) signature files.
 - It replaces ``%%Year%%`` by the current year (e.g., 2024).
 - It calculates the return date using the %%Weekday(...)%% function (e.g., Jan 2nd, 2025).
