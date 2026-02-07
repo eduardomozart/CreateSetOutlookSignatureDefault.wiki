@@ -6,7 +6,7 @@ The format is:
 StartDate;EndDate;SignatureFolder;EmailRegex
 ```
 
-**Row 1**:
+**Row 1**
 
 ```csv
 %%Month%%/%%Day%%/%%Year%%;%%Month%%/%%Day%%/%%Year%%;Default;([a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)
@@ -14,7 +14,7 @@ StartDate;EndDate;SignatureFolder;EmailRegex
 
 This sets the "Default" signature. By using the current Month/Day/Year for both start and end, it likely acts as a fallback that is always valid for "today" if no other specific range is met. This is a standard email regex, ensuring the rule applies to valid email addresses, but you can adapt it to match specific email addresses or domains.
 
-**Row 2 (Christmas)**:
+**Row 2 (Christmas)**
 
 ```csv
 %%Weekday(#12/1/%%Year%%#,1,"$1/$2/$3")%%;%%Weekday(#1/1/%%Year+1%%#,1,"$1/$2/$3")%%;Christmas;([a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)
