@@ -1,4 +1,4 @@
-The script supports granular control over who gets which signature within the ``Signatures\{Signature}`` folder:
+The script supports granular control over who gets which signature within the [Signatures\{Signature}](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures) folder:
 
 * **Specific E-mail Account**: [glpi@contoso.com](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Signatures/Default/glpi%40contoso.com.htm).
 * **Domain Specific**: [contoso.com.txt](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Signatures/Default/contoso.com.txt) or [fabrikam.com.txt](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Signatures/Default/fabrikam.com.txt) (TXT signature applies to anyone with that email domain).
