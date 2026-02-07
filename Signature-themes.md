@@ -6,7 +6,7 @@ The format is:
 
 ```csv
 StartDate;EndDate;SignatureFolder;EmailRegex
-``
+```
 
 **Row 1**:
 
