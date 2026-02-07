@@ -62,5 +62,5 @@ How it works together:
 - It goes to [Signatures\Christmas](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures/Christmas).
 - For user ``alice@contoso.com``, it loads [contoso.com.txt](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Christmas/contoso.com.txt) and [default.htm](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Christmas/default.htm) signature files.
 - It replaces ``%%Year%%`` by the current year (e.g., 2024).
-- It calculates the return date using the %%Weekday(...)%% function (e.g., Jan 2nd, 2025).
-- The final signature includes the text: "Announcement: We will be closed from 12/24/2024 to 01/02/2025..."
+- It calculates the return date using the ``%%Weekday(...)%%`` function (e.g., Jan 2nd, 2025).
+- The final signature includes the text: ``Announcement: We will be closed from 12/24/2024 to 01/02/2025...``
