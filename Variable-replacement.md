@@ -1,3 +1,5 @@
+# Variable replacement
+
 The script uses ``%%`` delimiters to identify variables to replace.
 
 ## User attributes (AD)
