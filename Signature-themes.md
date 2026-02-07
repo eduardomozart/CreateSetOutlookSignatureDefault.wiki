@@ -1,6 +1,6 @@
 # Signature themes
 
-The [signature.csv](signatures.csv) file is a rule engine that defines when a specific signature theme should be active (e.g., a standard signature vs. a Christmas/Holiday signature).
+The [signature.csv](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/signatures.csv) file is a rule engine that defines when a specific signature theme should be active (e.g., a standard signature vs. a Christmas/Holiday signature).
 
 The format is: 
 
@@ -26,5 +26,5 @@ This defines the "Christmas" period.
 
 * **StartDate**: Approximately December 1st of the current year.
 * **EndDate**: Approximately January 1st of the next year (%%Year+1%%).
-* **SignatureFolder**: ``Christmas```. This tells the system to look in the ``Signatures\Christmas`` folder for templates.
+* **SignatureFolder**: ``Christmas``. This tells the script to look in the ``Signatures\Christmas`` folder for templates.
 * **EmailRegex**: This is a standard email regex, ensuring the rule applies to valid email addresses.
