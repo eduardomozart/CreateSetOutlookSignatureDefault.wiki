@@ -54,13 +54,3 @@ In Templates [Christmas](https://github.com/eduardomozart/CreateSetOutlookSignat
 
 * ``%%Weekday(#1/1/%%Year+1%%#,1,"0$2/0$1/$3")%%``: Used for the "recess until" date. It calculates the first relevant date after Jan 1st.
 * ``%%Weekday(#1/1/%%Year+1%%#,2,"0$2/0$1/$3")%%``: Used for the "resuming activities" date. The ``2`` signifies the return-to-work day (e.g., if Jan 1 is a Friday, return might be Monday Jan 4).
-
-How it works together:
-
-- The script runs.
-- It checks [signature.csv](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/signatures.csv). If ``%%Today%%`` is Dec 15th, it matches the "Christmas" row.
-- It goes to [Signatures\Christmas](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures/Christmas).
-- For user ``alice@contoso.com``, it loads [contoso.com.txt](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Christmas/contoso.com.txt) and [default.htm](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/Christmas/default.htm) signature files.
-- It replaces ``%%Year%%`` by the current year (e.g., 2024).
-- It calculates the return date using the ``%%Weekday(...)%%`` function (e.g., Jan 2nd, 2025).
-- The final signature includes the text: ``Announcement: We will be closed from 12/24/2024 to 01/02/2025...``
