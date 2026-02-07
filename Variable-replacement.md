@@ -10,13 +10,10 @@ Standard Active Directory (AD) attributes are injected into the templates (simil
 * ``%%Initials%%``: The initials of the user's name.
 * ``%%LastName%%``: The user's last name (surname).
 * ``%%Phone%%``: The main work phone number.
-* ``%%OtherPhone%%``
 * ``%%HomePhone%%``: The user's home phone number.
-* ``%%OtherHomePhone%%``
 * ``%%Pager%%``: The pager number (rarely used nowadays, but a legacy feature of Active Directory).
 * ``%%MobilePhone%%``: The registered corporate or personal mobile phone number.
 * ``%%Fax%%``: The user's business fax number.
-* ``%%OtherFax%%``
 * ``%%Email%%``: The user's email (e.g., ``user@domain.com``).
 * ``%%StreetAddress%%``: The street address (street, number) of the business address.
 * ``%%PostOfficeBox%%``: The post office box number, if there is one.
