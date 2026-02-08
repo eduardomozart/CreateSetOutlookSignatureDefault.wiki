@@ -6,3 +6,4 @@
 - [ ] Conditional variable fields in Templates (If...Else...End If).
 - [x] RegEx replace for variable fields (e.g., strip all non-digits from ``%%Phone%%`` variable).
 - [ ] Convert it to PowerShell when the VBScript Feature on Demand (FOD) disables it by default (~2027).
+- [ ] SVG signature with user variable support, including conversion to PNG.
