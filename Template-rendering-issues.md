@@ -46,7 +46,7 @@ Validation doesn't end with a local preview. Because of the sanitization and inv
   - Apple Mail
 3. Switch your device and client between **Light Mode** and **Dark Mode**. Pay close attention to how the background colors of transparent PNGs behave and whether your text remains legible against the inverted text and background.
 
-## Sources and Further Reading
+## Sources and further reading
 
 - Litmus: [The Ultimate Guide to Dark Mode for Email Marketers](https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers)
 - Bybrand: [Why are my email signature links underlined?](https://www.bybrand.io/docs/article/underline-link/)
