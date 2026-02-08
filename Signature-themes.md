@@ -1,4 +1,6 @@
-The [signature.csv](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/signatures.csv) file is a rule engine that defines when a specific signature theme should be active (e.g., a standard signature vs. a Christmas/Holiday signature). The system handles date calculations dynamically, so the templates don't need manual updating every year.
+The [signature.csv](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/blob/main/signatures.csv) file is a rule engine that defines when a specific signature theme should be active (e.g., a standard signature vs. a Christmas/Holiday signature). The script handles date calculations dynamically, so the templates don't need manual updating every year.
+
+The order of the rules is important: the rules are applied from top to bottom. A signature will be created for each matching rule, and the default signature will be set to the last matching rule.
 
 Syntax: 
 
