@@ -1,6 +1,6 @@
 Creating an email signature compatible with email clients is a very difficult challenge, often mirroring the difficulties faced in professional newsletter development. Most companies end up opting to create a static image rather than HTML signatures due to persistent template compatibility issues with email clients. Compatibility also varies significantly between different versions of the same software. Such discrepancies make it nearly impossible to achieve a truly "pixel-perfect" signature that looks identical for every recipient. 
 
-The "simple" email signature is, in reality, a complex piece of web engineering constrained by outdated rendering engines and aggressive security filters. Given these hurdles, ranging from forced sanitization of code to unpredictable color inversions, the "image-only" approach remains a popular, albeit imperfect, workaround to ensure visual consistency across the fragmented landscape of email clients.
+The "simple" email signature is, in reality, a complex piece of web engineering constrained by outdated rendering engines and aggressive security filters. Given these hurdles, ranging from forced sanitization of code to unpredictable color inversions, the "[image-only](https://www.youtube.com/watch?app=desktop&v=9VagizlpHNc)" approach remains a popular, albeit imperfect, workaround to ensure visual consistency across the fragmented landscape of email clients.
 
 ## Sanitization
 
