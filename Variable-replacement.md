@@ -55,9 +55,9 @@ Syntax:
 
 * **ReferenceDate**: The starting date for the search (e.g., ``#1/1/2027#``).
 * **DayOfWeek**: A number representing the target day of the week, where ``1``=Sunday, ``2``=Monday, ``3``=Tuesday, and so on, up to ``7``=Saturday.
-* **FormatString**: A regular expression replacement pattern that defines the final output format. It uses backreferences to the original date parts (``$1``=Month, ``$2``=Day, ``$3``=Year) to construct the new date string.
+* **FormatString**: A regular expression replacement pattern that defines the final output format. It uses backreferences to the original date parts (``$1``=Month, ``$2``=Day, ``$3``=Year) to construct the new date string. If you omit a placeholder (e.g., using ``$2/$1`` instead of ``$2/$1/$3``), that part of the date will not be included in the output. To add a leading zero to the day or month, you can place a ``0`` directly before the placeholder (e.g., ``0$2``).
 
 Example from the [Christmas](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures/Christmas) Template:
 
-* ``%%Weekday(#1/1/%%Year+1%%#,1,"$2/$1/$3")%%``: Used for the "recess until" date. It finds the first Sunday (``1``) on or after January 1st of the next year and formats the result as ``DD/MM/YYYY``.
-* ``%%Weekday(#1/1/%%Year+1%%#,2,"$2/$1/$3")%%``: Used for the "resuming activities" date. It finds the first Monday (``2``) on or after January 1st, effectively identifying the first workday of the new year (e.g., if Jan 1 is a Friday, the return might be Monday Jan 4) and formats the result as ``DD/MM/YYYY``.
+* ``%%Weekday(#1/1/%%Year+1%%#,1,"0$2/0$1/$3")%%``: Used for the "recess until" date. It finds the first Sunday (``1``) on or after January 1st of the next year and formats the result as ``DD/MM/YYYY``.
+* ``%%Weekday(#1/1/%%Year+1%%#,2,"0$2/0$1/$3")%%``: Used for the "resuming activities" date. It finds the first Monday (``2``) on or after January 1st, effectively identifying the first workday of the new year (e.g., if Jan 1 is a Friday, the return might be Monday Jan 4) and formats the result as ``DD/MM/YYYY``.
