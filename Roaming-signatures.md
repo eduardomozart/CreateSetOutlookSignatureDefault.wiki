@@ -182,10 +182,6 @@ Inside ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Roaming``, ther
 
 When you run the PowerShell script, close Classic Outlook and open it again. The value of ``RoamingLastWriteTimeOutlook`` will be updated with the current UTC Datetime to indicate that a sync has been made. The roaming signature in Outlook Web should reflect the changes you've made to the local ``.htm`` file of your signature.
 
-### Outlook Web (OWA) Sanitization
-
-When you modify your ``.htm`` with local assets in ``img src`` tags, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using roaming signatures also brings some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in both platforms.
-
 ### Enable/Disable roaming signatures
 
 If you are using third-party scripts or tools to manage signatures and need to disable Roaming to maintain the local default, the registry value is: ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Setup``
@@ -193,3 +189,7 @@ If you are using third-party scripts or tools to manage signatures and need to d
 The REG_DWORD values ``DisableRoamingSignatures`` and ``DisableRoamingSignaturesTemporaryToggle`` seem to control the Roaming Signature feature. By default, they're set to ``0`` (Enabled). You can disable the Roaming Signatures feature in Outlook Classic by setting both values to ``1``.
 
 When you have roaming signatures enabled, the REG_SZ values ``New Signature`` and ``Reply-Forward Signature`` in the sub-registry key ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Profiles\Outlook\9375CFF0413111d3B88A00104B2A6676\<ProfileSubKey>`` do not seem to control the default signature used by Outlook when composing and replying to email messages; it seems to be controlled by the ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings\Data`` key values.
+
+## Outlook Web (OWA) Sanitization
+
+When you modify your ``.htm`` with local assets in ``img src`` tags, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using roaming signatures also brings some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in both platforms.
