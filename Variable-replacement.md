@@ -28,6 +28,10 @@ Standard Active Directory (AD) attributes are injected into the templates (simil
 * ``%%Office%%``: Identification of the physical workplace (e.g., Room 302, Building B).
 * ``%%Company%%``: The name of the user's organization or company.
 
+### Values manipulation
+
+You can update the value of **User variables** in the Template to apply regular expressions (RegEx) specified in the variable syntax, such as ``%%Phone(\D)%%``. This will remove unwanted characters by applying the provided regular expression and replacing matches with an empty string, while maintaining backward compatibility for variables without RegEx.
+
 ## Date variables
 
 The system handles date calculations dynamically, so the templates don't need manual updating every year.
