@@ -45,14 +45,19 @@ The system handles date calculations dynamically, so the templates don't need ma
 
 ### Weekday
 
-This is a complex placeholder used to calculate business days, likely to handle weekends around holidays. It is used to define the start/end dates of the signature dynamically. 
+This placeholder finds the date of the first specified weekday that occurs on or after a given ReferenceDate. It is used to dynamically calculate start/end dates for signatures, which is particularly useful for handling periods around holidays.
 
 Syntax: 
 
 ```csv
-%%Weekday(ReferenceDate,Offset,FormatString)%%
+%%Weekday(ReferenceDate,DayOfWeek,FormatString)%%
 ```
-In Templates [Christmas](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures/Christmas):
 
-* ``%%Weekday(#1/1/%%Year+1%%#,1,"0$2/0$1/$3")%%``: Used for the "recess until" date. It calculates the first relevant date after Jan 1st.
-* ``%%Weekday(#1/1/%%Year+1%%#,2,"0$2/0$1/$3")%%``: Used for the "resuming activities" date. The ``2`` signifies the return-to-work day (e.g., if Jan 1 is a Friday, return might be Monday Jan 4).
+* **ReferenceDate**: The starting date for the search (e.g., ``#1/1/2027#``).
+* **DayOfWeek**: A number representing the target day of the week, where ``1``=Sunday, ``2``=Monday, ``3``=Tuesday, and so on, up to ``7``=Saturday.
+* **FormatString**: A regular expression replacement pattern that defines the final output format. It uses backreferences to the original date parts (``$1``=Month, ``$2``=Day, ``$3``=Year) to construct the new date string.
+
+Example from the [Christmas](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures/Christmas) Template:
+
+* ``%%Weekday(#1/1/%%Year+1%%#,1,"$2/$1/$3")%%``: Used for the "recess until" date. It finds the first Sunday (``1``) on or after January 1st of the next year and formats the result as ``DD/MM/YYYY``.
+* ``%%Weekday(#1/1/%%Year+1%%#,2,"$2/$1/$3")%%``: Used for the "resuming activities" date. It finds the first Monday (``2``) on or after January 1st, effectively identifying the first workday of the new year (e.g., if Jan 1 is a Friday, the return might be Monday Jan 4) and formats the result as ``DD/MM/YYYY``.
