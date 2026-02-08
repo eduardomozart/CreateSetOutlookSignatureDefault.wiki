@@ -182,7 +182,7 @@ Inside ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Roaming``, ther
 
 When you run the PowerShell script, close Classic Outlook and open it again. The value of ``RoamingLastWriteTimeOutlook`` will be updated with the current UTC Datetime to indicate that a sync has been made. The roaming signature in Outlook Web should reflect the changes you've made to the local ``.htm`` file of your signature.
 
-### Enable/Disable roaming signatures
+## Enable/Disable roaming signatures (Outlook Classic)
 
 If you are using third-party scripts or tools to manage signatures and need to disable Roaming to maintain the local default, the registry value is: ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Setup``
 
