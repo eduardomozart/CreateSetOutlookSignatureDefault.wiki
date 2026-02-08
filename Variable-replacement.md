@@ -18,10 +18,9 @@ Standard Active Directory (AD) attributes are injected into the templates (simil
 * ``%%StreetAddress%%``: The street address (street, number) of the business address.
 * ``%%PostOfficeBox%%``: The post office box number, if there is one.
 * ``%%City%%``: The name of the city where the user's business address is located.
-* ``%%State%%``: The state or federative unit of the address.
+* ``%%StateOrProvince%%``: The state or federative unit of the address.
 * ``%%PostalCode%%``: The postal code (ZIP) of the business address.
-* ``%%Country%%``: The country or geographic region associated with the address.
-* ``%%CountryAbbreviation%%``
+* ``%%CountryOrRegion%%``: The country or geographic region associated with the address.
 * ``%%Title%%``: The user's job title or position (e.g., Systems Analyst).
 * ``%%Department%%``: The sector or department where the user works (e.g., IT, HR).
 * ``%%Manager%%``: The name of the user's direct manager as defined in Active Directory.
