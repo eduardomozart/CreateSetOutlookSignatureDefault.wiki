@@ -26,6 +26,7 @@ Standard Active Directory (AD) attributes are injected into the templates (simil
 * ``%%Manager%%``: The name of the user's direct manager as defined in Active Directory.
 * ``%%Office%%``: Identification of the physical workplace (e.g., Room 302, Building B).
 * ``%%Company%%``: The name of the user's organization or company.
+* ``%%Notes%%``: The user's notes.
 * ``%%Photo%%``: The user's photo (Base64 URI).
 
 ### Values manipulation
