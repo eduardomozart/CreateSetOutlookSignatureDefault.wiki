@@ -3,5 +3,6 @@
 - [ ] New Outlook support.
 - [ ] Roaming signatures support (Microsoft 365/Outlook.com).
 - [ ] ~Add support for embedded HTML signatures to Thunderbird.~
-- [ ] Conditional variable fields in Templates (If...Else...End If)
-- [x] RegEx replace for variable fields (e.g. strip all non-digits from ``%%Phone%%`` variable)
+- [ ] Conditional variable fields in Templates (If...Else...End If).
+- [x] RegEx replace for variable fields (e.g., strip all non-digits from ``%%Phone%%`` variable).
+- [ ] Convert it to PowerShell when the VBScript Feature on Demand (FOD) disables it by default.
