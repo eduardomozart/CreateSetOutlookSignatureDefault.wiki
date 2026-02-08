@@ -1,6 +1,4 @@
-The script supports granular control over who gets which signature within the [Signatures](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures) folder:
-
-The script is designed to look for signature templates in a specific order of priority:
+The script is designed to look for signature templates within the [Signatures](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/tree/main/Signatures) folder in a specific order of priority:
 
 * **Specific E-mail Account**: A template for the user's full email address (e.g., ``glpi@contoso.com``).
 * **Domain Specific**: A template that applies to anyone with that email domain (e.g., ``contoso.com.htm``).
