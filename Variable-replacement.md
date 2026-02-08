@@ -31,7 +31,7 @@ Standard Active Directory (AD) attributes are injected into the templates (simil
 
 ### Values manipulation
 
-You can update the value of **User variables** in the Template to apply regular expressions (RegEx) specified in the variable syntax, such as ``%%Phone([\D])%%``. Let's say the value of the telephoneNumber attribute for a user in Active Directory is ``+1 (555) 123-4567``. ``[\D]`` is a RegEx pattern that matches any character that is not a digit. This will remove unwanted characters by applying the provided regular expression and replacing matches with an empty string, while maintaining backward compatibility for variables without RegEx. The result of this operation is that it becomes ``15551234567``. This is the value that ultimately replaces ``%%Phone([\D])%%`` in the final signature.
+You can update the value of **User variables** in the Template to apply regular expressions (RegEx) specified in the variable syntax, such as ``%%Phone(\D)%%``. Let's say the value of the telephoneNumber attribute for a user in Active Directory is ``+1 (555) 123-4567``. ``\D`` is a RegEx pattern that matches any character that is not a digit. This will remove unwanted characters by applying the provided regular expression and replacing matches with an empty string, while maintaining backward compatibility for variables without RegEx. The result of this operation is that it becomes ``15551234567``. This is the value that ultimately replaces ``%%Phone(\D)%%`` in the final signature.
 
 ## Date variables
 
