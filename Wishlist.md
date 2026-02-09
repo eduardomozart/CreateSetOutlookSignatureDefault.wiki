@@ -1,9 +1,0 @@
-- [x] Photo: Extract LDAP photo to JPG file, similar to [syncLdapPhoto](https://github.com/glpi-project/glpi/blob/815e2a9690481ce89b03d06cd35a28c36f6d24b6/src/User.php#L1724-L1801) (GLPI)
-- [ ] ~Extract user group information to apply signatures based on it.~ (Use ``%%Title%%`` variable instead)
-- [ ] New Outlook support.
-- [ ] Roaming signatures support (Microsoft 365/Outlook.com).
-- [ ] ~Add support for embedded HTML signatures to Thunderbird.~
-- [ ] Conditional variable fields in Templates (If...Else...End If).
-- [x] RegEx replace for variable fields (e.g., strip all non-digits from ``%%Phone%%`` variable).
-- [ ] Convert it to PowerShell when the VBScript Feature on Demand (FOD) disables it by default (~2027).
-- [ ] SVG signature with user variable support, including conversion to PNG.
