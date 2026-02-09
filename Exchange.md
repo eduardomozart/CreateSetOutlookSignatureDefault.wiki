@@ -10,34 +10,80 @@ Exchange offers two ways to set up signatures for mailboxes:
 1. ``Set-MailboxMessageConfiguration`` PowerShell cmdlet.
 2. Roaming Signatures.
 
+This script will implement **local registration** (Outlook Classic) + **deferred roaming** (``Set-MailboxMessageConfiguration`` cmdlet), because manual editing of Roaming Signatures is only possible within the client; direct script automation is not possible. There is no API or cmdlet to manipulate this new storage as late of 2025. Most enterprise solutions (CodeTwo, Exclaimer and Set-OutlookSignatures) seem to rely on custom Exchange Online Add-ins to set up signatures after an email is sent.
+
 ## ``Set-MailboxMessageConfiguration`` PowerShell cmdlet
+
+> [!TIP]
+> You can automate signatures through PowerShell by using the [AutomateSignatureInOutlook](https://o365reports.com/automate-email-signature-setup-in-outlook-using-powershell/) PowerShell script.
 
 The [Set-MailboxMessageConfiguration](https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps) PowerShell cmdlet is used to configure Outlook on the web (OWA) settings for a specific mailbox in on-premises Exchange and the cloud-based service (Exchange Online).
 
+```powershell
+Connect-ExchangeOnline
+Set-MailboxMessageConfiguration -Identity "user@contoso.com" -SignatureHTML $HTMLSignature -AutoAddSignature $true -AutoAddSignatureOnMobile $true -AutoAddSignatureOnReply $true
+```
+
+> [!WARNING]
+> The ``SignatureHTML`` parameter does not support Base64 and ``file://`` URIs for ``img`` tags; images need to be hosted somewhere online so recipients can see them. Corporate domain is ideal for avoiding blocks. Alternatives: Azure Blob, AWS S3, or a trusted CDN with public CORS.
+
 The account used must have the appropriate permissions to run the ``Set-MailboxMessageConfiguration`` cmdlet within your Exchange organization.
 
-Once connected, you can set the HTML signature to be automatically added to new messages and replies for a user's mailbox (this only applies to Outlook on the web/OWA and the new Outlook client). It does not apply signatures to classic desktop Outlook for Windows (which uses local settings). The ``Set-MailboxMessageConfiguration`` PowerShell cmdlet does not directly work for setting signatures in the Outlook for iOS and Android apps.
+Once connected, you can set the HTML signature to be automatically added to new messages and replies for a user's mailbox. The ``Set-MailboxMessageConfiguration`` updates the signature in the cloud (OWA), which is then pulled by Outlook on the web/OWA and the new Outlook client, as the new app does not use the local ``%AppData%\Microsoft\Signatures`` for signatures.
 
-If the signature doesn't appear after running the command, verify the user's OWA settings directly or check the command's success using:
+The ``Set-MailboxMessageConfiguration`` PowerShell cmdlet does not directly work for setting signatures in the classic desktop Outlook for Windows (which uses local settings), Outlook for Mac, iOS, or Android as of late 2025. The ``Set-mailboxMessageConfiguration`` cmdlet parameters ending with ``OnMobile`` refer to the mobile interface of Outlook Web, which is rarely used these days. They do not refer to Outlook on Android or iOS. The mobile apps use their own, locally stored signature settings.
+
+If the signature doesn't appear after running the command, verify the user's OWA signature settings directly or check the command's success using:
 
 ```powershell
-Get-MailboxMessageConfiguration -Identity "user@contoso.com" | Format-List SignatureHtml, AutoAddSignature, AutoAddSignatureOnReply
+Get-MailboxMessageConfiguration -Identity "user@contoso.com"
+```
+
+<img width="565" height="154" alt="image" src="https://github.com/user-attachments/assets/47bd32ec-e27d-4350-b795-e99ac9bf1ce2" />
+
+Updates made to email signatures using the ``Set-MailboxMessageConfiguration`` PowerShell cmdlet generally take between 30 minutes to 24 hours to synchronize and appear in the new Outlook for Windows.
+
+> [!NOTE]
+> The ``SignatureHTML`` parameter doesn't work if the Outlook Roaming Signatures feature is enabled in your cloud-based organization.
+
+Admins can temporarily disable Roaming Signatures by setting the [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#exchange-online) parameter in the ``Set-OrganizationConfig`` cmdlet.
+
+### Notes about Shared Mailboxes
+
+When migrating from Roaming Signatures to ``Set-MailboxMessageConfiguration`` PowerShell cmdlet, users of Shared Mailboxes may complain that it's not possible to select multiple signatures to identify which user replied to a message on a Shared Mailbox. This behavior is as intended, as the Outlook Web (OWA) client supports only one signature when [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#exchange-online) is set to ``$true``.
+
+The workaround is delegating the Shared Mailbox account (which should already be done; otherwise, the user wouldn't be able to access it) and instructing users to reply to messages through their own Outlook client instead of accessing the Shared Mailbox directly.
+
+Notice that when replying from their account, Exchange may display the sent message in the User's personal **Sent Items** instead of the **Sent Items** of the Shared Mailbox, so other team members won't be able to see who replied to what if the message isn't in the shared **Sent Items**. To ensure the message stays both in the user's **Sent Items** and the shared mailbox, run this command:
+
+```powershell
+Connect-ExchangeOnline
+Set-Mailbox -Identity "sharedmailbox@contoso.com" -MessageCopyForSentAsEnabled $true -MessageCopyForSendOnBehalfEnabled $true
+```
+
+These two parameters control whether a duplicate copy of a sent email is saved into the **Sent Items** of the Shared Mailbox. By default, when a user sends an email "as" or "on behalf of" a shared mailbox, the email is saved in the User's personal Sent Items. These parameters decide if Exchange should also put a copy in the Shared Mailbox's folder so other team members can see it.
+
+* "Send As" means the recipient sees the email as coming directly from the shared mailbox (e.g., ``support@contoso.com``), with no mention of the individual user.
+* "Send on Behalf" means the recipient sees something like ``John Doe on behalf of support@contoso.com``.
+
+You can check if the setting has been applied successfully to the Shared Mailbox with the command:
+
+```powershell
+Get-Mailbox -Identity "support@contoso.com" | Select-Object -Property MessageCopyForSentAsEnabled, MessageCopyForSendOnBehalfEnabled
 ```
 
 ## Roaming Signatures
 
-# Roaming Signatures
+The Outlook roaming email signature feature enables users with a Microsoft 365 or Outlook.com account to sync their Outlook signature across their different devices. In the most recent versions, Outlook for Windows (2302+) and OWA have started using the Exchange Online mailbox as their internal signature repository. For instance, when you create your own Outlook signature on your Office PC 1, this signature will also be available in Outlook on your Office PC 2, if you have one. Outlook Roaming Signatures (syncing signatures across devices) are currently supported in Outlook Classic (Windows), Outlook Web (OWA), and the New Outlook (which only supports Outlook on Windows), but not natively on Outlook for Mac, Android, or iOS mobile devices as of late 2025.
 
-The Outlook roaming email signature feature enables users with a Microsoft 365 or Outlook.com account to sync their Outlook signature across their different devices. Signatures are now stored directly in the user's mailbox in Exchange Online. This allows the signature to be the same in Outlook Classic (Windows), Outlook Web (OWA), and the New Outlook (which only supports Outlook on Windows). For instance, when you create your own Outlook signature on your Office PC 1, this signature will also be available in Outlook on your Office PC 2, if you have one.
+### Requirements
+
+Roaming Signatures (cloud signatures) are a feature exclusive to Outlook for Microsoft 365. They are not available in perpetual license versions, such as Outlook 2016, 2019, or 2021.
 
 > [!NOTE]
 > If a client is hosting their own Exchange Server, the feature will not be applicable.
 
-## Requirements
-
-Roaming Signatures (cloud signatures) are a feature exclusive to Outlook for Microsoft 365. They are not available in perpetual license versions, such as Outlook 2016, 2019, or 2021.
-
-### Outlook Classic
+##### Outlook Classic
 
 For Outlook Classic, the minimum version and build requirements are:
 
@@ -45,22 +91,22 @@ For Outlook Classic, the minimum version and build requirements are:
 * Monthly Enterprise Channel: Version 2303 (Build 16227.20212) or higher.
 * Semi-Annual Enterprise Channel: Version 2302 or higher.
 
-## Reverse engineering of Roaming Signatures (Outlook Classic)
+### Reverse engineering of Roaming Signatures (Outlook Classic)
 
 The internals of Roaming Signatures in Outlook Classic do not seem to be disclosed anywhere, so I decided to take a look and reverse engineer its mechanism.
 
 > [!WARNING]
-> Please note that this is a personal study on the subject and may be incorrect or subject to change in future versions of Classic Outlook, and may only be applicable to Classic Outlook.
+> Please note that this is a personal study on the subject and may be incorrect or subject to change in future versions of Outlook Classic, and may only be applicable to Outlook Classic.
 
-Outlook Classic saves local and roaming signatures in the ``%AppData%\Microsoft\Signatures`` folder. Roaming signatures folders require the format ``Default (eduardo.oliveira@contoso.com)``, where ``Default`` is the signature name and ``eduardo.oliveira@contoso.com`` is the Outlook email account address. You can check if a signature is a local or Roaming Signature in **File** > **Options** > **Mail** > [**Signatures**]. The dropdown **Email account** allows you to select between a roaming and local signature.
+In the Outlook desktop (Classic) client, local and roaming signatures are located in ``%AppData%\Microsoft\Signatures`` and the settings are referenced in the registry. Therefore, a logon script can retrieve user data (name, position, extension, etc.), assemble the HTML signature, copy the files to ``%AppData%\Microsoft\Signatures`` and record the keys in the registry - fully automatable. Roaming Signatures subfolders use the nomenclature ``Default (user@contoso.com)``, where ``Default`` is the signature name and ``user@contoso.com`` is the Outlook email account address.
 
-With Outlook Classic, saving the signature in the ``%AppData%\Microsoft\Signatures`` folder (even with the nomenclature of Roaming Signature) does not automatically create a new Roaming Signature, and updating the ``.htm`` file of an existing Roaming Signature locally does not sync it with the cloud.
+With Outlook Classic, saving the signature in the ``%AppData%\Microsoft\Signatures`` folder (even with the nomenclature of Roaming Signature) does not automatically create a new Roaming Signature in Exchange Online, and manually updating the ``.htm`` file of an existing Roaming Signature does not sync it with the Exchange Online signature.
 
-Here's a minimal PowerShell concept that allows you to manually update the ``.htm`` file and trigger a roaming signature update on an existing roaming signature in Outlook Classic (Version 2601) with Exchange Online:
+Here's a minimal PowerShell concept that allows you to manually update the ``.htm`` file and trigger an update on an existing Roaming Signature in Outlook Classic (Version 2601) with Exchange Online:
 
 ```powershell
 # 1. Define your User and Signature Name
-$UserEmail = "eduardo.oliveira@virtueyes.com.br"
+$UserEmail = "user@virtueyes.com.br"
 $NewSigName = "Default" # Must match the filename in %AppData%\Microsoft\Signatures
 
 # 2. Define Registry Path
@@ -113,23 +159,24 @@ Set-ItemProperty -Path $RegPath -Name "${UserEmail}_roaming_signature_list" -Val
 $ProfilePath = "HKCU:\Software\Microsoft\Office\16.0\Outlook\Profiles\Outlook\9375CFF0413111d3B88A00104B2A6676"
 $Name = "LastChangeVer"
 
+# 7. Increase "LastChangeVer" value by 1
 try {
-    # 7. Read the current binary data
+    # Read the current binary data
     $CurrentBytes = (Get-ItemProperty -Path $ProfilePath -Name $Name -ErrorAction Stop).$Name
     
-    # 8. Convert bytes to an Integer (Int64)
+    # Convert bytes to an Integer (Int64)
     # The registry stores it as Little Endian, which BitConverter handles automatically on Windows
     $CurrentInt = [BitConverter]::ToInt64($CurrentBytes, 0)
     
     Write-Host "Current Version: $CurrentInt (Hex: $([BitConverter]::ToString($CurrentBytes)))" -ForegroundColor Yellow
 
-    # 9. Increment by 1
+    # Increment by 1
     $NewInt = $CurrentInt + 1
     
-    # 10. Convert back to Bytes
+    # Convert back to Bytes
     $NewBytes = [BitConverter]::GetBytes([long]$NewInt)
 
-    # 11. Write back to Registry
+    # Write back to Registry
     Set-ItemProperty -Path $ProfilePath -Name $Name -Value $NewBytes
     
     Write-Host "New Version:     $NewInt (Hex: $([BitConverter]::ToString($NewBytes)))" -ForegroundColor Green
@@ -160,7 +207,7 @@ function Get-SystemTimeBytes($Date) {
 
 $Bytes = Get-SystemTimeBytes $Now
 
-# 12. Update the values in the registry
+# 8. Update the values in the registry
 # Set-ItemProperty -Path $Path -Name "RoamingLastSyncTimeOutlook" -Value $Bytes
 Set-ItemProperty -Path $Path -Name "RoamingLastWriteTimeOutlook" -Value $Bytes
 
@@ -177,90 +224,101 @@ powershell -ExecutionPolicy Bypass -File UpdateRoamingSignature.ps1
 
 1. Please update the first two lines of the PowerShell script accordingly to match your email account and signature name.
 
-2. The ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings`` registry key (specifically under ``\Data``) stores cached cloud settings for Outlook, which synchronize across devices, including preferences like pinning, signature settings, and signature roaming. You can check if the account is a Microsoft 365/Outlook.com one if it has subkeys corresponding to their email account in Outlook Classic. This key is used and created only by Outlook Classic (it does not apply for New Outlook).
+2. The ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings`` registry key (specifically under ``\Data``) stores cached cloud settings for Outlook, which synchronize across devices, including preferences like pinning, signature settings, and signature roaming. You can check if the account is a Microsoft 365/Outlook.com one if it has subkeys corresponding to their email account in Outlook Classic. This key is used and created only by Outlook Classic (it does not apply to New Outlook).
 
-3. It parses the ``eduardo.oliveira@contoso.com_roaming_signature_list`` REG_SZ value, which contains a JSON structure similar to:
+3. It parses the ``user@contoso.com_roaming_signature_list`` REG_SZ value, which contains a JSON structure similar to:
 
 ```json
-{"name":"roaming_signature_list","itemClass":"RoamingSetting","id":"RgAAAABDtyTS8ET2RbSxKe90JlSVBwDza9OqCq8tTqn6wagOqYSLAAAAAIAlAADza9OqCq8tTqn6wagOqYSLAAABRkqVAAAA0","scope":"eduardo.oliveira@contoso.com","parentSetting":"","secondaryKey":"","status":"SYNCEDTOSERVICE","type":"BlobArray","timestamp":0,"metadata":"","value":"Default,Test","isFirstSync":"false","source":"UserOverride"}
+{"name":"roaming_signature_list","itemClass":"RoamingSetting","id":"RgAAAABDtyTS8ET2RbSxKe90JlSVBwDza9OqCq8tTqn6wagOqYSLAAAAAIAlAADza9OqCq8tTqn6wagOqYSLAAABRkqVAAAA0","scope":"user@contoso.com","parentSetting":"","secondaryKey":"","status":"SYNCEDTOSERVICE","type":"BlobArray","timestamp":0,"metadata":"","value":"Default,Test","isFirstSync":"false","source":"UserOverride"}
 ```
 
 Note that, in the above example, we have two signatures defined on the cloud in the ``value`` field: "Default" and "Test".
 
-4: The script takes two approaches:
+4. The script takes two approaches:
 
-4A: Update the ``status`` field to ``PENDINGSYNC`` to indicate that a change has been made on Outlook Classic and this change should be synced with Exchange Online.
+- 4A) Update the ``status`` field to ``PENDINGSYNC`` to indicate that a change has been made on Outlook Classic and this change should be synced with Exchange Online.
 
-4B: Add the signature name ``Default`` to the Roaming Signature list if it's not there yet.
+- 4B) Add the signature name ``Default`` to the Roaming Signature list if it's not there yet (untested).
 
-5. Applies the changes to the ``eduardo.oliveira@contoso.com_roaming_signature_list`` value in the registry.
+5. Applies the changes to the ``user@contoso.com_roaming_signature_list`` value in the registry.
 
 6. Define the Profile Path (it's a well-known value; you don't need to change this) to ``HKCU:\Software\Microsoft\Office\16.0\Outlook\Profiles\Outlook\9375CFF0413111d3B88A00104B2A6676``.
 
-7 through 11. Every time you change a roaming setting in Outlook, Outlook increases the ``LastChangeVer`` REG_SZ value in the registry. It parses the current ``LastChangeVer`` value and increases it by one.
+7. Every time you change a roaming setting in Outlook, Outlook increases the ``LastChangeVer`` REG_SZ value in the registry.
 
-12. The Office suite seems to use a REG_BINARY value ``RoamingLastWriteTimeOutlook`` at ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Roaming`` to indicate the last time a change has been made on Outlook. The script updates this value to reflect the current UTC Datetime of the system.
+8. The Office suite seems to use a REG_BINARY value ``RoamingLastWriteTimeOutlook`` at ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Roaming`` to indicate the last time a change has been made on Outlook. The script updates this value to reflect the current UTC Datetime of the system.
 
 Inside ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Roaming``, there's a REG_BINARY named ``RoamingLastSyncTimeOutlook`` which seems to be the counterpart of the ``RoamingLastWriteTimeOutlook`` REG_BINARY value. 
 
-When you run the PowerShell script, close Classic Outlook and open it again. The value of ``RoamingLastWriteTimeOutlook`` will be updated with the current UTC Datetime to indicate that a sync has been made. The roaming signature in Outlook Web should reflect the changes you've made to the local ``.htm`` file of your signature.
+When you run the PowerShell script, close Classic Outlook and open it again. The value of ``RoamingLastWriteTimeOutlook`` will be updated with the current UTC Datetime to indicate that a sync has been made. The Roaming Signature in Outlook Web should reflect the changes you've made to the local ``.htm`` file of your signature.
 
-## Enable/Disable roaming signatures
+### Enable/Disable Roaming Signatures
 
-### Outlook Classic
+#### Outlook Classic
 
-If you are using third-party scripts or tools to manage signatures and need to disable Roaming to maintain the local default, the registry value is: ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Setup``
+When Remote Signatures is enabled, Outlook Classic shows the dropdown **Email account** in tha
 
-The REG_DWORD values ``DisableRoamingSignatures`` and ``DisableRoamingSignaturesTemporaryToggle`` seem to control the Roaming Signature feature. By default, they're set to ``0`` (Enabled). You can disable the Roaming Signatures feature in Outlook Classic by setting both values to ``1``.
+You can check if Roaming Signature is enabled at **File** > **Options** > **Mail** > [**Signatures**]. The dropdown **Email account** in the **Signatures and Stationery** window allows you to switch between a roaming and local signature:
 
-<img width="748" height="580" alt="2026-02-09 09_11_26-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/522b9b7f-7391-445f-b378-0a82055a9c6d" />
-Remote signature enabled.
+<p align="center">
+  <img width="748" height="580" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/522b9b7f-7391-445f-b378-0a82055a9c6d" />
+  <br>
+  <em>Outlook Classic: Roaming Signatures enabled.</em>
+</p>
 
-<img width="767" height="498" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/8de03719-b896-4e31-ace9-6a791ad61269" />
-Remote signature disabled
+When Roaming Signature is disabled or not supported by the Outlook email account, the **Signatures and Stationery** window displays only local signatures:
 
-When you have roaming signatures enabled, the REG_SZ values ``New Signature`` and ``Reply-Forward Signature`` in the sub-registry key ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Profiles\Outlook\9375CFF0413111d3B88A00104B2A6676\<ProfileSubKey>`` do not seem to control the default signature used by Outlook when composing and replying to email messages; it seems to be controlled by the ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings\Data`` key values.
+<p align="center">
+  <img width="767" height="498" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/8de03719-b896-4e31-ace9-6a791ad61269" />
+  <br>
+  <em>Outlook Classic: Roaming Signatures disabled.</em>
+</p>
 
-### Exchange On-line
+If you are using third-party scripts or tools to manage signatures and want to disable the Roaming Signature feature, the ``DisableRoamingSignatures`` and ``DisableRoamingSignaturesTemporaryToggle`` REG_DWORD values at ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Setup`` key control the Roaming Signature feature. By default, they're set to ``0`` (Enabled). You can disable the Roaming Signatures feature in Outlook Classic by setting both values to ``1``. Please note that the existing Roaming Signatures won't be deleted from the device and will be shown as local signatures instead.
 
-Also notice that the ``PostponeRoamingSignaturesUntilLater`` on Exchange Online may also affect the functionality of Roaming Signatures. This setting postpones the implementation of roaming signatures for Outlook clients in a tenant. By default, it's set to ``False`` (Roaming Signatures is enabled). You can check it by running the following commands in PowerShell:
+When you have Roaming Signatures enabled, the ``New Signature`` and ``Reply-Forward Signature`` REG_SZ values in the ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Profiles\Outlook\9375CFF0413111d3B88A00104B2A6676\<ProfileSubKey>`` sub-registry key do not control the default signature used by Outlook when composing and replying to email messages; it seems to be controlled by the ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings\Data`` key values. Disabling the Roaming Signature feature in Outlook Classic rolls back the current default signature for ``New Signature`` and ``Reply-Forward Signature`` REG_SZ values.
+
+> [!NOTE]
+> Please note that when the Roaming Signature feature is disabled at the tenant level by using the [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#set-mailboxmessageconfiguration-powershell-cmdlet) parameter in the ``Set-OrganizationConfig`` cmdlet, Outlook Classic is able to sync the Roaming Signature, but other Outlook clients compatible with Roaming Signatures are unable to use them.
+
+#### Exchange Online
+
+When Roaming Signatures are enabled in an Exchange Online tenant, the new Outlook/Web allows you to set up multiple signatures at your mailbox:
+
+<p align="center">
+  <img alt="outlook live com_mail_0_options_accounts-category_signatures-subcategory" src="https://github.com/user-attachments/assets/90b71689-ab58-495d-8b39-844d770aafdc" />
+  <br>
+  <em>Outlook Web (OWA): Roaming Signatures enabled.</em>
+</p>
+
+Admins can temporarily disable Roaming Signatures by setting the ``PostponeRoamingSignaturesUntilLater`` parameter in the ``Set-OrganizationConfig`` cmdlet:
+
+* ``$true``: Disables roaming, forces the new Outlook/Web to use ``Set-MailboxMessageConfiguration`` again.
+* ``$false``: Enables roaming; the subscription will automatically resynchronize.
 
 ```powershell
-Import-Module ExchangeOnlineManagement
 Connect-ExchangeOnline
-Get-OrganizationConfig | Select-Object PostponeRoamingSignaturesUntilLater
-```
-
-If it returns ``True``, it means that some admin had temporarily disabled the Roaming Signature feature. You can enable Roaming Signatures by running the command:
-
-```powershell
-Set-OrganizationConfig -PostponeRoamingSignaturesUntilLater $false
+Set-OrganizationConfig -PostponeRoamingSignaturesUntilLater $true
+Get-OrganizationConfig | Select-Object -Property PostponeRoamingSignaturesUntilLater
 ```
 
 > [!WARNING]
-> Please note that changing the ``PostponeRoamingSignaturesUntilLater`` can take up to 24h to apply to your tenant.
+> Please note that changing the ``PostponeRoamingSignaturesUntilLater`` can take up to 24h to apply to a tenant.
 
-<img width="1506" height="769" alt="outlook office com_mail_0_options_accounts-category_signatures-subcategory_deeplink=mail%2F0%2F" src="https://github.com/user-attachments/assets/569e5336-e2a0-4a1f-88a5-11c66324e675" />
-Roaming Signature disabled
+When ``PostponeRoamingSignaturesUntilLater`` is set to ``$true``, the option to select multiple signatures will be disabled for the mailboxes of the tenant, and only one signature will be available to set up in **Signatures** in the new Outlook/Web:
 
-<img width="1506" height="769" alt="outlook live com_mail_0_options_accounts-category_signatures-subcategory" src="https://github.com/user-attachments/assets/90b71689-ab58-495d-8b39-844d770aafdc" />
-Roaming Signature enabled
+<p align="center">
+  <img alt="outlook office com_mail_0_options_accounts-category_signatures-subcategory_deeplink=mail%2F0%2F" src="https://github.com/user-attachments/assets/569e5336-e2a0-4a1f-88a5-11c66324e675" />
+  <br>
+  <em>Outlook Web (OWA): Roaming Signatures enabled.</em>
+</p>
 
-You can check the current user signature with the command:
+#### Notes about Outlook Web (OWA) Sanitization
 
-```powershell
-Get-MailboxMessageConfiguration eduardo.oliveira@contoso.com
-```
+When you modify your ``.htm`` with local assets in ``img src`` tags, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using Roaming Signatures also presents some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in different email clients.
 
-<img width="565" height="154" alt="image" src="https://github.com/user-attachments/assets/47bd32ec-e27d-4350-b795-e99ac9bf1ce2" />
+## Sources and further reading
 
-> [!WARNING]
-> This method does not support Base64 and ``file://`` URIs for ``img`` tags, which means you need to upload the signature images elsewhere.
-
-If the user had a Roaming Signature before in Outlook Classic, you need to [disable Roaming Signatures on Outlook Classic](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Roaming-signatures/#outlook-classic-1).
-
-Please note that the existing Roaming Signature won't be deleted from the device and will be shown as local signatures instead. Disabling the Roaming Signature feature in Outlook Classic does not change the current default signature for ``New Signature`` and ``Reply-Forward Signature``.
-
-#### Outlook Web (OWA) Sanitization
-
-When you modify your ``.htm`` with local assets in ``img src`` tags, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using roaming signatures also brings some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in both platforms.
+1. Reddit: [Automating Signatures in Outlook: Hybrid Guide](https://www.reddit.com/r/sysadmin/comments/1kqvkyu/automa%C3%A7%C3%A3o_de_assinaturas_no_outlook_guia_h%C3%ADbrido/?tl=en).
+2. StackOverflow: [Change signature in Outlook Web (OWA) with PowerShell](https://stackoverflow.com/questions/69764573/change-signature-in-outlook-web-owa-with-powershell).
+3. Microsoft Community: [Can't no longer change OWA's signature](https://techcommunity.microsoft.com/discussions/windowspowershell/cant-no-longer-change-owas-signature/2907053).
