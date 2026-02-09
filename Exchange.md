@@ -48,30 +48,6 @@ Updates made to email signatures using the ``Set-MailboxMessageConfiguration`` P
 
 Admins can temporarily disable Roaming Signatures by setting the [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#exchange-online) parameter in the ``Set-OrganizationConfig`` cmdlet.
 
-##### Notes about Shared Mailboxes
-
-When migrating from Roaming Signatures to ``Set-MailboxMessageConfiguration`` PowerShell cmdlet, users of Shared Mailboxes may complain that it's not possible to select multiple signatures to identify which user replied to a message on a Shared Mailbox. This behavior is as intended, as the Outlook Web (OWA) client supports only one signature when [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#exchange-online) is set to ``$true``.
-
-The workaround is delegating the Shared Mailbox account (which should already be done; otherwise, the user wouldn't be able to access it) and instructing users to reply to messages through their own Outlook client instead of accessing the Shared Mailbox directly.
-
-Notice that when replying from their account, Exchange may display the sent message in the User's personal **Sent Items** instead of the **Sent Items** of the Shared Mailbox, so other team members won't be able to see who replied to what if the message isn't in the shared **Sent Items**. To ensure the message stays both in the user's **Sent Items** and the shared mailbox, run this command:
-
-```powershell
-Connect-ExchangeOnline
-Set-Mailbox -Identity "sharedmailbox@contoso.com" -MessageCopyForSentAsEnabled $true -MessageCopyForSendOnBehalfEnabled $true
-```
-
-These two parameters control whether a duplicate copy of a sent email is saved into the **Sent Items** of the Shared Mailbox. By default, when a user sends an email "as" or "on behalf of" a shared mailbox, the email is saved in the User's personal Sent Items. These parameters decide if Exchange should also put a copy in the Shared Mailbox's folder so other team members can see it.
-
-* "Send As" means the recipient sees the email as coming directly from the shared mailbox (e.g., ``support@contoso.com``), with no mention of the individual user.
-* "Send on Behalf" means the recipient sees something like ``John Doe on behalf of support@contoso.com``.
-
-You can check if the setting has been applied successfully to the Shared Mailbox with the command:
-
-```powershell
-Get-Mailbox -Identity "support@contoso.com" | Select-Object -Property MessageCopyForSentAsEnabled, MessageCopyForSendOnBehalfEnabled
-```
-
 ## Roaming Signatures
 
 The Outlook roaming email signature feature enables users with a Microsoft 365 or Outlook.com account to sync their Outlook signature across their different devices. In the most recent versions, Outlook for Windows (2302+) and OWA have started using the Exchange Online mailbox as their internal signature repository. For instance, when you create your own Outlook signature on your Office PC 1, this signature will also be available in Outlook on your Office PC 2, if you have one. Outlook Roaming Signatures (syncing signatures across devices) are currently supported in Outlook Classic (Windows), Outlook Web (OWA), and the New Outlook (which only supports Outlook on Windows), but not natively on Outlook for Mac, Android, or iOS mobile devices as of late 2025.
@@ -311,9 +287,33 @@ When ``PostponeRoamingSignaturesUntilLater`` is set to ``$true``, the option to 
   <em>Outlook Web (OWA): Roaming Signatures enabled.</em>
 </p>
 
+## Notes about Shared Mailboxes
+
+When migrating from Roaming Signatures to ``Set-MailboxMessageConfiguration`` PowerShell cmdlet, users of Shared Mailboxes may complain that it's not possible to select multiple signatures to identify which user replied to a message on a Shared Mailbox. This behavior is as intended, as the Outlook Web (OWA) client supports only one signature when [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#exchange-online) is set to ``$true``.
+
+The workaround is delegating the Shared Mailbox account (which should already be done; otherwise, the user wouldn't be able to access it) and instructing users to reply to messages through their own Outlook client instead of accessing the Shared Mailbox directly.
+
+Notice that when replying from their account, Exchange may display the sent message in the User's personal **Sent Items** instead of the **Sent Items** of the Shared Mailbox, so other team members won't be able to see who replied to what if the message isn't in the shared **Sent Items**. To ensure the message stays both in the user's **Sent Items** and the shared mailbox, run this command:
+
+```powershell
+Connect-ExchangeOnline
+Set-Mailbox -Identity "sharedmailbox@contoso.com" -MessageCopyForSentAsEnabled $true -MessageCopyForSendOnBehalfEnabled $true
+```
+
+These two parameters control whether a duplicate copy of a sent email is saved into the **Sent Items** of the Shared Mailbox. By default, when a user sends an email "as" or "on behalf of" a shared mailbox, the email is saved in the User's personal Sent Items. These parameters decide if Exchange should also put a copy in the Shared Mailbox's folder so other team members can see it.
+
+* "Send As" means the recipient sees the email as coming directly from the shared mailbox (e.g., ``support@contoso.com``), with no mention of the individual user.
+* "Send on Behalf" means the recipient sees something like ``John Doe on behalf of support@contoso.com``.
+
+You can check if the setting has been applied successfully to the Shared Mailbox with the command:
+
+```powershell
+Get-Mailbox -Identity "support@contoso.com" | Select-Object -Property MessageCopyForSentAsEnabled, MessageCopyForSendOnBehalfEnabled
+```
+
 ### Notes about Outlook Web (OWA) Sanitization
 
-When you modify your ``.htm`` with local assets in ``img src`` tags, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using Roaming Signatures also presents some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in different email clients.
+When you modify your ``.htm`` with local assets in ``img src`` tags with Roaming Signatures enabled, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using Roaming Signatures also presents some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in different email clients.
 
 ## Sources and further reading
 
