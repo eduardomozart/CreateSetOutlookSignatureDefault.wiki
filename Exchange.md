@@ -177,7 +177,7 @@ powershell -ExecutionPolicy Bypass -File UpdateRoamingSignature.ps1
 
 1. Please update the first two lines of the PowerShell script accordingly to match your email account and signature name.
 
-2. The ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings`` registry key (specifically under ``\Data``) stores cached cloud settings for Outlook, which synchronize across devices, including preferences like pinning, signature settings, and signature roaming. You can check if the account is a Microsoft 365/Outlook.com one if it has subkeys corresponding to their email account in Outlook Classic.
+2. The ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings`` registry key (specifically under ``\Data``) stores cached cloud settings for Outlook, which synchronize across devices, including preferences like pinning, signature settings, and signature roaming. You can check if the account is a Microsoft 365/Outlook.com one if it has subkeys corresponding to their email account in Outlook Classic. This key is used and created only by Outlook Classic (it does not apply for New Outlook).
 
 3. It parses the ``eduardo.oliveira@contoso.com_roaming_signature_list`` REG_SZ value, which contains a JSON structure similar to:
 
