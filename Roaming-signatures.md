@@ -232,7 +232,7 @@ Get-MailboxMessageConfiguration eduardo.oliveira@contoso.com
 <img width="565" height="154" alt="image" src="https://github.com/user-attachments/assets/47bd32ec-e27d-4350-b795-e99ac9bf1ce2" />
 
 > [!WARNING]
-> This method does not support Base64 URI for ``img`` tags.
+> This method does not support Base64 and ``file://`` URIs for ``img`` tags, which means you need to upload the signature images elsewhere.
 
 If the user had a Roaming Signature before in Outlook Classic, you need to [disable Roaming Signatures on Outlook Classic](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Roaming-signatures/#outlook-classic-1).
 
