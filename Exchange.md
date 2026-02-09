@@ -230,9 +230,7 @@ When you run the PowerShell script, close Classic Outlook and open it again. The
 
 #### Outlook Classic
 
-When Remote Signatures is enabled, Outlook Classic shows the dropdown **Email account** in tha
-
-You can check if Roaming Signature is enabled at **File** > **Options** > **Mail** > [**Signatures**]. The dropdown **Email account** in the **Signatures and Stationery** window allows you to switch between a roaming and local signature:
+You can check if Roaming Signatures are enabled at **File** > **Options** > **Mail** > [**Signatures**]. The dropdown **Email account** in the **Signatures and Stationery** window allows you to switch between a roaming and local signature:
 
 <p align="center">
   <img width="748" height="580" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/522b9b7f-7391-445f-b378-0a82055a9c6d" />
