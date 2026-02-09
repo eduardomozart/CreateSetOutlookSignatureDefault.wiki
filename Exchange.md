@@ -311,7 +311,7 @@ You can check if the setting has been applied successfully to the Shared Mailbox
 Get-Mailbox -Identity "support@contoso.com" | Select-Object -Property MessageCopyForSentAsEnabled, MessageCopyForSendOnBehalfEnabled
 ```
 
-### Notes about Outlook Web (OWA) Sanitization
+## Notes about Outlook Web (OWA) Sanitization
 
 When you modify your ``.htm`` with local assets in ``img src`` tags with Roaming Signatures enabled, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using Roaming Signatures also presents some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in different email clients.
 
