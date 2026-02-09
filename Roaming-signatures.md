@@ -231,6 +231,9 @@ Get-MailboxMessageConfiguration eduardo.oliveira@contoso.com
 
 <img width="565" height="154" alt="image" src="https://github.com/user-attachments/assets/47bd32ec-e27d-4350-b795-e99ac9bf1ce2" />
 
+> [!WARNING]
+> This method does not support Base64 URI for ``img`` tags.
+
 If the user had a Roaming Signature before in Outlook Classic, you need to [disable Roaming Signatures on Outlook Classic](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Roaming-signatures/#outlook-classic-1).
 
 Please note that the existing Roaming Signature won't be deleted from the device and will be shown as local signatures instead. Disabling the Roaming Signature feature in Outlook Classic does not change the current default signature for ``New Signature`` and ``Reply-Forward Signature``.
