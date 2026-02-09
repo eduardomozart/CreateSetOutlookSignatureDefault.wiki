@@ -48,7 +48,7 @@ Updates made to email signatures using the ``Set-MailboxMessageConfiguration`` P
 
 Admins can temporarily disable Roaming Signatures by setting the [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#exchange-online) parameter in the ``Set-OrganizationConfig`` cmdlet.
 
-### Notes about Shared Mailboxes
+##### Notes about Shared Mailboxes
 
 When migrating from Roaming Signatures to ``Set-MailboxMessageConfiguration`` PowerShell cmdlet, users of Shared Mailboxes may complain that it's not possible to select multiple signatures to identify which user replied to a message on a Shared Mailbox. This behavior is as intended, as the Outlook Web (OWA) client supports only one signature when [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#exchange-online) is set to ``$true``.
 
@@ -82,8 +82,6 @@ Roaming Signatures (cloud signatures) are a feature exclusive to Outlook for Mic
 
 > [!NOTE]
 > If a client is hosting their own Exchange Server, the feature will not be applicable.
-
-##### Outlook Classic
 
 For Outlook Classic, the minimum version and build requirements are:
 
@@ -313,7 +311,7 @@ When ``PostponeRoamingSignaturesUntilLater`` is set to ``$true``, the option to 
   <em>Outlook Web (OWA): Roaming Signatures enabled.</em>
 </p>
 
-#### Notes about Outlook Web (OWA) Sanitization
+### Notes about Outlook Web (OWA) Sanitization
 
 When you modify your ``.htm`` with local assets in ``img src`` tags, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using Roaming Signatures also presents some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in different email clients.
 
