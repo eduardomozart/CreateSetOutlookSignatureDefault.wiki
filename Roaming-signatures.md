@@ -182,13 +182,60 @@ Inside ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Common\Roaming``, ther
 
 When you run the PowerShell script, close Classic Outlook and open it again. The value of ``RoamingLastWriteTimeOutlook`` will be updated with the current UTC Datetime to indicate that a sync has been made. The roaming signature in Outlook Web should reflect the changes you've made to the local ``.htm`` file of your signature.
 
-## Enable/Disable roaming signatures (Outlook Classic)
+## Enable/Disable roaming signatures
+
+### Outlook Classic
 
 If you are using third-party scripts or tools to manage signatures and need to disable Roaming to maintain the local default, the registry value is: ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Setup``
 
 The REG_DWORD values ``DisableRoamingSignatures`` and ``DisableRoamingSignaturesTemporaryToggle`` seem to control the Roaming Signature feature. By default, they're set to ``0`` (Enabled). You can disable the Roaming Signatures feature in Outlook Classic by setting both values to ``1``.
 
+<img width="748" height="580" alt="2026-02-09 09_11_26-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/522b9b7f-7391-445f-b378-0a82055a9c6d" />
+Remote signature enabled.
+
+<img width="767" height="498" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/327350e0-2a69-4f53-9d97-afe548e9f4df" />
+Remote signature disabled
+
 When you have roaming signatures enabled, the REG_SZ values ``New Signature`` and ``Reply-Forward Signature`` in the sub-registry key ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Profiles\Outlook\9375CFF0413111d3B88A00104B2A6676\<ProfileSubKey>`` do not seem to control the default signature used by Outlook when composing and replying to email messages; it seems to be controlled by the ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings\Data`` key values.
+
+### Exchange On-line
+
+Also notice that the ``PostponeRoamingSignaturesUntilLater`` on Exchange Online may also affect the functionality of Roaming Signatures. This setting postpones the implementation of roaming signatures for Outlook clients in a tenant. By default, it's set to ``False`` (Roaming Signatures is enabled). You can check it by running the following commands in PowerShell:
+
+```powershell
+Import-Module ExchangeOnlineManagement
+Connect-ExchangeOnline
+Get-OrganizationConfig | Select-Object PostponeRoamingSignaturesUntilLater
+```
+
+If it returns ``True``, it means that some admin had temporarily disabled the Roaming Signature feature. You can enable Roaming Signatures by running the command:
+
+```powershell
+Set-OrganizationConfig -PostponeRoamingSignaturesUntilLater $false
+```
+
+> [!WARNING]
+> Please note that changing the ``PostponeRoamingSignaturesUntilLater`` can take up to 24h to apply to your tenant.
+
+<img width="1506" height="769" alt="outlook office com_mail_0_options_accounts-category_signatures-subcategory_deeplink=mail%2F0%2F" src="https://github.com/user-attachments/assets/569e5336-e2a0-4a1f-88a5-11c66324e675" />
+Remote signature disabled
+
+<img width="1506" height="769" alt="outlook live com_mail_0_options_accounts-category_signatures-subcategory" src="https://github.com/user-attachments/assets/90b71689-ab58-495d-8b39-844d770aafdc" />
+Remote signature enabled
+
+You can check the current user signature with the command:
+
+```powershell
+Get-MailboxMessageConfiguration eduardo.oliveira@contoso.com
+```
+
+<img width="565" height="154" alt="image" src="https://github.com/user-attachments/assets/47bd32ec-e27d-4350-b795-e99ac9bf1ce2" />
+
+If the user had a remote signature before on Outlook Classic, you need to [disable Roaming Signatures on Outlook Classic](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Roaming-signatures/#outlook-classic-1).
+
+Please notice that the existing Remote Signatures won't be deleted of the device and will be shown as local signatures instead.
+
+
 
 ## Outlook Web (OWA) Sanitization
 
