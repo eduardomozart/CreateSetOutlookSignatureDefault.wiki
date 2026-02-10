@@ -41,7 +41,7 @@ Get-MailboxMessageConfiguration -Identity "user@contoso.com"
 
 <img width="565" height="154" alt="image" src="https://github.com/user-attachments/assets/47bd32ec-e27d-4350-b795-e99ac9bf1ce2" />
 
-Updates made to email signatures using the ``Set-MailboxMessageConfiguration`` PowerShell cmdlet generally take between 30 minutes to 24 hours to synchronize and appear in the new Outlook for Windows.
+Updates made to email signatures using the ``Set-MailboxMessageConfiguration`` PowerShell cmdlet generally take between 30 minutes to 24 hours to synchronize and appear in the new Outlook for Windows. You may also need to restart the Outlook application to trigger the synchronization.
 
 > [!NOTE]
 > The ``SignatureHTML`` parameter doesn't work if the Outlook Roaming Signatures feature is enabled in your cloud-based organization.
