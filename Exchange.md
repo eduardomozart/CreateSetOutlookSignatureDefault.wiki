@@ -310,7 +310,7 @@ Get-Mailbox -Identity "support@contoso.com" | Select-Object -Property MessageCop
 ```
 
 > [!TIP]
-> You can also enable the **Always show From** option in **Settings** > **Compose and reply**, allowing users to easily identify the account sending a message.
+> You can also enable the **Always show From** option in **Settings** > **Compose and reply** in the new Outlook, allowing users to easily identify the account sending a message.
 
 ## Notes about Outlook Web (OWA) Sanitization
 
