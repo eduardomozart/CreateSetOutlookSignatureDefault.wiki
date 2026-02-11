@@ -10,7 +10,7 @@ Exchange offers two ways to set up signatures for mailboxes:
 1. ``Set-MailboxMessageConfiguration`` PowerShell cmdlet.
 2. Roaming Signatures.
 
-This script will implement **local registration** (Outlook Classic) + **deferred roaming** (``Set-MailboxMessageConfiguration`` cmdlet for new Outlook), because manual editing of Roaming Signatures is only possible within the client; direct script automation is not possible. There is no API or cmdlet to manipulate this new storage as late of 2025. Most enterprise solutions (CodeTwo, Exclaimer and Set-OutlookSignatures) seem to rely on custom Exchange Online Add-ins to set up signatures after an email is sent.
+This script will implement **local registration** (Outlook Classic) + **deferred roaming** (``Set-MailboxMessageConfiguration`` cmdlet for the new Outlook), because manual editing of Roaming Signatures is only possible within the client; direct script automation is not possible. There is no API or cmdlet to manipulate this new storage as late of 2025. Most enterprise solutions (CodeTwo, Exclaimer and Set-OutlookSignatures) seem to rely on custom Exchange Online Add-ins to set up signatures after an email is sent.
 
 ## ``Set-MailboxMessageConfiguration`` PowerShell cmdlet
 
