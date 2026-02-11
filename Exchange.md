@@ -50,7 +50,9 @@ Admins can temporarily disable Roaming Signatures by setting the [PostponeRoamin
 
 ## Roaming Signatures
 
-The Outlook roaming email signature feature enables users with a Microsoft 365 or Outlook.com account to sync their Outlook signature across their different devices. In the most recent versions, Outlook for Windows (2302+) and OWA have started using the Exchange Online mailbox as their internal signature repository. For instance, when you create your own Outlook signature on your Office PC 1, this signature will also be available in Outlook on your Office PC 2, if you have one. Outlook Roaming Signatures (syncing signatures across devices) are currently supported in Outlook Classic (Windows), Outlook Web (OWA), and the New Outlook (which only supports Outlook on Windows), but not natively on Outlook for Mac, Android, or iOS mobile devices as of late 2025.
+In newer versions of Outlook 365, Microsoft moved signature settings from the Windows Registry to the cloud (your Exchange mailbox). This allows signatures to sync across devices, but it effectively "breaks" the old method of deploying signatures via Registry keys (Reg_SZ) or GPO.
+
+The Outlook roaming email signature feature enables users with a Microsoft 365 or Outlook.com account to sync their Outlook signature across their different devices. In newer versions of Outlook for Windows (2302+) and OWA, Microsoft moved signature settings from the Windows Registry to the Exchange Online mailbox as their internal signature repository. For instance, when you create your own Outlook signature on your Office PC 1, this signature will also be available in Outlook on your Office PC 2, if you have one. Outlook Roaming Signatures (syncing signatures across devices) are currently supported in Outlook Classic (Windows), Outlook Web (OWA), and the New Outlook (which only supports Outlook on Windows), but not natively on Outlook for Mac, Android, or iOS mobile devices as of late 2025.
 
 ### Requirements
 
@@ -72,7 +74,7 @@ The internals of Roaming Signatures in Outlook Classic do not seem to be disclos
 > [!WARNING]
 > Please note that this is a personal study on the subject and may be incorrect or subject to change in future versions of Outlook Classic, and may only be applicable to Outlook Classic.
 
-In the Outlook desktop (Classic) client, local and roaming signatures are located in ``%AppData%\Microsoft\Signatures`` and the settings are referenced in the registry. Therefore, a logon script can retrieve user data (name, position, extension, etc.), assemble the HTML signature, copy the files to ``%AppData%\Microsoft\Signatures`` and record the keys in the registry - fully automatable. Roaming Signatures subfolders use the nomenclature ``Default (user@contoso.com)``, where ``Default`` is the signature name and ``user@contoso.com`` is the Outlook email account address.
+In the Outlook desktop (Classic) client, local and roaming signatures are located in ``%AppData%\Microsoft\Signatures`` and the settings are referenced in the registry. Therefore, a logon script can retrieve user data (name, position, extension, etc.), assemble the HTML signature, copy the files to ``%AppData%\Microsoft\Signatures`` and record the keys in the registry - fully automatable. To ensure synchronization and proper association with the user's account in Roaming Signatures, filenames should follow: ``Default (user@contoso.com)``, where ``Default`` is the signature name and ``user@contoso.com`` is the Outlook email account address.
 
 With Outlook Classic, saving the signature in the ``%AppData%\Microsoft\Signatures`` folder (even with the nomenclature of Roaming Signature) does not automatically create a new Roaming Signature in Exchange Online, and manually updating the ``.htm`` file of an existing Roaming Signature does not sync it with the Exchange Online signature.
 
@@ -230,7 +232,7 @@ When you run the PowerShell script, close Classic Outlook and open it again. The
 
 #### Outlook Classic
 
-You can check if Roaming Signatures are enabled at **File** > **Options** > **Mail** > [**Signatures**]. The dropdown **Email account** in the **Signatures and Stationery** window allows you to switch between a roaming and local signature:
+When Roaming Signatures is enabled on your tenant and Outlook Classic client, you can manage both cloud-based and local signatures at **File** > **Options** > **Mail** > [**Signatures**]. The dropdown **Email account** in the **Signatures and Stationery** window allows you to switch between a roaming and local signature:
 
 <p align="center">
   <img width="748" height="580" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/522b9b7f-7391-445f-b378-0a82055a9c6d" />
@@ -248,7 +250,7 @@ When Roaming Signature is disabled or not supported by the Outlook email account
 
 If you are using third-party scripts or tools to manage signatures and want to disable the Roaming Signature feature, the ``DisableRoamingSignatures`` and ``DisableRoamingSignaturesTemporaryToggle`` REG_DWORD values at ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Setup`` key control the Roaming Signature feature. By default, they're set to ``0`` (Enabled). You can disable the Roaming Signatures feature in Outlook Classic by setting both values to ``1``. Please note that the existing Roaming Signatures won't be deleted from the device and will be shown as local signatures instead.
 
-When you have Roaming Signatures enabled, the ``New Signature`` and ``Reply-Forward Signature`` REG_SZ values in the ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Profiles\Outlook\9375CFF0413111d3B88A00104B2A6676\<ProfileSubKey>`` sub-registry key do not control the default signature used by Outlook when composing and replying to email messages; it seems to be controlled by the ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings\Data`` key values. Disabling the Roaming Signature feature in Outlook Classic rolls back the current default signature for ``New Signature`` and ``Reply-Forward Signature`` REG_SZ values.
+When you have Roaming Signatures enabled, the ``New Signature`` and ``Reply-Forward Signature`` REG_SZ values in the ``HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Profiles\Outlook\9375CFF0413111d3B88A00104B2A6676\<ProfileSubKey>`` sub-registry key do not control the default signature used by Outlook when composing and replying to email messages; it seems to be controlled by the ``HKEY_CURRENT_USER\Software\Microsoft\Office\Outlook\Settings\Data`` key values. Once Roaming is disabled, Outlook will resume using the legacy Registry path. Disabling the Roaming Signature feature in Outlook Classic rolls back the current default signature for ``New Signature`` and ``Reply-Forward Signature`` REG_SZ values.
 
 > [!NOTE]
 > Please note that when the Roaming Signature feature is disabled at the tenant level by using the [PostponeRoamingSignaturesUntilLater](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Exchange#set-mailboxmessageconfiguration-powershell-cmdlet) parameter in the ``Set-OrganizationConfig`` cmdlet, Outlook Classic is able to sync the Roaming Signature, but other Outlook clients compatible with Roaming Signatures are unable to use them.
