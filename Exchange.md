@@ -235,7 +235,7 @@ When you run the PowerShell script, close Classic Outlook and open it again. The
 When Roaming Signatures is enabled on your tenant and Outlook Classic client, you can manage both cloud-based and local signatures at **File** > **Options** > **Mail** > [**Signatures**]. The dropdown **Email account** in the **Signatures and Stationery** window allows you to switch between a roaming and local signature:
 
 <p align="center">
-  <img width="748" height="580" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/522b9b7f-7391-445f-b378-0a82055a9c6d" />
+  <img width="748" height="580" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/17b23c73-534c-4023-b27f-1804689c4956" />
   <br>
   <em>Outlook Classic: Roaming Signatures enabled.</em>
 </p>
@@ -243,7 +243,7 @@ When Roaming Signatures is enabled on your tenant and Outlook Classic client, yo
 When Roaming Signature is disabled or not supported by the Outlook email account, the **Signatures and Stationery** window displays only local signatures:
 
 <p align="center">
-  <img width="767" height="498" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/8de03719-b896-4e31-ace9-6a791ad61269" />
+  <img width="767" height="498" alt="2026-02-09 09_13_34-Assinaturas e Papel de Carta" src="https://github.com/user-attachments/assets/3d33a259-0b28-449c-a206-502b8c38045a" />
   <br>
   <em>Outlook Classic: Roaming Signatures disabled.</em>
 </p>
