@@ -314,6 +314,25 @@ Get-Mailbox -Identity "support@contoso.com" | Select-Object -Property MessageCop
 > [!TIP]
 > You can also enable the **Always show From** option in **Settings** > **Compose and reply** in the new Outlook, allowing users to easily identify the account sending a message.
 
+## Notes about New Outlook cache
+
+If you are hosting images (like email signatures or web assets) and they aren't updating for users, it’s likely due to the `Cache-Control` or `Expires` headers set by your hosting provider.
+
+To verify exactly when an image is set to expire, follow these steps:
+
+1. Navigate to the URL where the image is hosted or embedded in Chrome.
+1. Press `F12` or `Ctrl + Shift + I`.
+1. Click the **Network** tab at the top of the DevTools panel.
+1. Refresh the page (`F5`) to capture all requests.
+Tip: Ensure "Disable cache" is unchecked if you want to see how the browser is currently treating the file.
+1. Click on the specific image file name in the list.
+1. Look at the **Headers** tab on the right.
+1. Scroll down to **Response** Headers.
+1. Find `cache-control: max-age=XXXX` (seconds) or the `expires` timestamp.
+1. If `max-age` is a high number (like 31536000), the browser is told to keep that image for a year, which is why updates aren't showing up.
+
+To perform a "hard reset" of the application’s local data, you need to clear the `%LOCALAPPDATA%\Microsoft\Olk` directory. Since this folder contains your local configuration and cached items, renaming it is safer than deleting it—this allows you to revert if needed.
+
 ## Notes about Outlook Web (OWA) Sanitization
 
 When you modify your ``.htm`` with local assets in ``img src`` tags with Roaming Signatures enabled, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using Roaming Signatures also presents some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in different email clients.
