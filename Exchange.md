@@ -337,7 +337,7 @@ To perform a "hard reset" of the application’s local data, you need to clear t
 
 When you modify your ``.htm`` with local assets in ``img src`` tags with Roaming Signatures enabled, it will be automatically uploaded to OWA and hosted by Microsoft. This means you don't need to host the images on your own. But using Roaming Signatures also presents some challenges. Outlook Web (OWA) applies a strict sanitization process for message contents, and it also applies to signatures. Refer to [Template rendering issues](https://github.com/eduardomozart/CreateSetOutlookSignatureDefault/wiki/Template-rendering-issues) for tips on how to optimize your mail signature to obtain a similar look and feel in different email clients.
 
-GIFs with many frames or larger than 1MB often experience a timeout in the OWA rendering engine during saving. Reducing the number of frames or optimizing the GIF may allow the editor to process the <img> tag without converting it to text.
+GIFs with many frames or larger than 1MB often experience a timeout in the OWA rendering engine during saving. Reducing the number of frames or optimizing the GIF may allow the editor to process the `<img>` tag without converting it to text.
 
 ## Sources and further reading
 
