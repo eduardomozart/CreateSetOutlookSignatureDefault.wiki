@@ -344,3 +344,4 @@ GIFs with many frames or larger than 1MB often experience a timeout in the OWA r
 1. Reddit: [Automating Signatures in Outlook: Hybrid Guide](https://www.reddit.com/r/sysadmin/comments/1kqvkyu/automa%C3%A7%C3%A3o_de_assinaturas_no_outlook_guia_h%C3%ADbrido/?tl=en).
 2. StackOverflow: [Change signature in Outlook Web (OWA) with PowerShell](https://stackoverflow.com/questions/69764573/change-signature-in-outlook-web-owa-with-powershell).
 3. Microsoft Community: [Can't no longer change OWA's signature](https://techcommunity.microsoft.com/discussions/windowspowershell/cant-no-longer-change-owas-signature/2907053).
+4. Litmus: [Animated GIFs in Email: 10 Tips for Keeping File Sizes Small](https://www.litmus.com/blog/animated-gifs-in-email-10-tips-for-keeping-files-sizes-small).
