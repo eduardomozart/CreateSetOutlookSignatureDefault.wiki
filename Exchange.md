@@ -268,7 +268,7 @@ When Roaming Signatures are enabled in an Exchange Online tenant, the new Outloo
 Admins can temporarily disable Roaming Signatures by setting the ``PostponeRoamingSignaturesUntilLater`` parameter in the ``Set-OrganizationConfig`` cmdlet:
 
 * ``$true``: Disables roaming, forces the new Outlook/Web to use ``Set-MailboxMessageConfiguration`` again.
-* ``$false``: Enables roaming; the subscription will automatically resynchronize.
+* ``$false``: Enables roaming; the signature will automatically resynchronize.
 
 ```powershell
 Connect-ExchangeOnline
